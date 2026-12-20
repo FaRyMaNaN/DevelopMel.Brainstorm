@@ -3,6 +3,7 @@
 - Este repositorio es un laboratorio de aprendizaje para diseñar flujos de desarrollo asistido por IA y sistemas multiagente.
 - La raíz es un workspace de coordinación, no una aplicación; las aplicaciones y bibliotecas independientes deben vivir bajo `projects/`.
 - Para utilizar el agente principal del workspace, inicia OpenCode desde `Brainstorm` o pasa explícitamente esa ruta; los repositorios anidados pueden cargar una configuración independiente.
+- Antes de crear cualquier commit, pregunta y espera confirmación explícita del usuario; nunca hagas `git commit`, `git push` ni publiques cambios remotos sin esa autorización.
 - Antes de crear un proyecto nuevo, el agente principal debe preguntar por el stack, la versión objetivo, las alternativas de versión superior disponibles y los principios de código que se quieren aplicar.
 - Una versión superior no se adopta automáticamente: se informa de sus ventajas, riesgos y compatibilidad, y se espera la decisión del usuario.
 - La documentación en `docs/` es la fuente de verdad del propósito, el vocabulario y el flujo de trabajo; debe actualizarse cuando cambien las decisiones del proyecto.
