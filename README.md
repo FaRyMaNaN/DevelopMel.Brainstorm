@@ -11,6 +11,23 @@ La intención no es acumular prompts sin más, sino comprender cómo se divide u
 3. Revisa [`docs/project-intake.md`](docs/project-intake.md) antes de iniciar una aplicación.
 4. Revisa `AGENTS.md` antes de hacer cambios en el workspace.
 
+## Iniciar OpenCode con el agente principal
+
+Inicia OpenCode desde la raíz `Brainstorm`, no desde `projects/DevelopMel.Tools`, para que cargue `.opencode/agents/orchestrator.md` y `opencode.json`:
+
+```powershell
+cd C:\Users\fario\Documents\ProyectosApp\Brainstorm
+opencode
+```
+
+También puedes iniciarlo desde cualquier carpeta indicando explícitamente el workspace:
+
+```powershell
+opencode C:\Users\fario\Documents\ProyectosApp\Brainstorm
+```
+
+Si se inicia desde un proyecto hijo con repositorio Git propio, OpenCode puede tratarlo como un proyecto independiente y no mostrar los agentes definidos en el workspace.
+
 ## Workspace y proyectos
 
 La raíz no es una aplicación. Es el espacio de coordinación y contiene:
