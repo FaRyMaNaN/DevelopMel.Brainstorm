@@ -54,13 +54,13 @@ Antes de implementar algo nuevo se buscará en la biblioteca de componentes, pla
 - **Criterio de aceptación:** condición observable que permite decidir si el resultado cumple el objetivo.
 - **Handoff:** transferencia explícita de información y resultado entre agentes o fases.
 
-## Primer resultado esperado
+## Primer hito y evolución
 
-El primer hito no será un agente complejo. Será un flujo pequeño y comprensible que permita:
+El primer hito previsto fue un flujo pequeño y comprensible que permitiera:
 
 1. describir una tarea,
 2. convertirla en un plan,
 3. revisar el plan con criterios claros,
 4. documentar qué se ha aprendido.
 
-Después añadiremos implementación y pruebas. Así podremos distinguir qué aporta cada agente y detectar errores de diseño antes de multiplicarlos en un sistema multiagente.
+El workspace ya cuenta con una biblioteca con pruebas y con especialistas de planificación, implementación y revisión. Seguimos distinguiendo qué aporta cada agente y evitamos multiplicar delegaciones cuando el orquestador puede resolver y verificar una tarea directamente.

@@ -1,20 +1,21 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "orchestrator",
+  "model": "github-copilot/gpt-6-luna",
+  "agents": {
+    "orchestrator": {
+      "model": {
+        "providerID": "github-copilot",
+        "model": "gpt-6-luna",
+        "variant": "medium"
+      }
+    }
+  },
   "mcp": {
     "servers": {
       "trello": {
         "type": "remote",
         "url": "https://mcp.trello.com/v1"
-      }
-    }
-  },
-  "agents": {
-    "orchestrator": {
-      "model": {
-        "providerID": "github-copilot",
-        "model": "gpt-6.1-terra",
-        "variant": "max"
       }
     }
   }
