@@ -1,0 +1,3 @@
+[submodule "projects/DevelopMel.Tools"]
+	path = projects/DevelopMel.Tools
+	url = https://github.com/FaRyMaNaN/DevelopMel.Tools.git
