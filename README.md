@@ -43,16 +43,18 @@ El primer proyecto está en `projects/DevelopMel.Tools` y contiene:
 - `src/DevelopMel.Tools`: biblioteca .NET de componentes reutilizables de DevelopMel.
 - `tests/DevelopMel.Tools.Tests`: pruebas de esos componentes.
 
-El primer componente es `Result<TValue, TError>`, una representación explícita de éxito o error. Es deliberadamente pequeño: nos permitirá aprender el ciclo de diseño, implementación, prueba y documentación sin introducir dependencias innecesarias.
+La biblioteca contiene `Result<TValue, TError>`, `Authentication` para sesiones JWT y `Authorization` para comprobar permisos de la sesión. La [documentación del proyecto](projects/DevelopMel.Tools/README.md) explica su integración y sus límites.
 
 Para verificar la solución:
 
 ```powershell
 dotnet restore projects/DevelopMel.Tools/DevelopMel.Tools.slnx
 dotnet build projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-restore
-dotnet test projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-build
+dotnet test projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-build --filter "FullyQualifiedName~DevelopMel.Tools.Tests.Authorization.PermissionCacheTests"
 ```
+
+El filtro es un ejemplo para un cambio aislado de la caché: incluye también las pruebas de servicio o integración si el cambio las afecta. No ejecutes toda la batería sin autorización explícita.
 
 ## Estado actual
 
-Estamos en la primera fase de implementación. Hay un workspace, un agente principal, una biblioteca base y un componente reutilizable probado, pero todavía no hay agentes especialistas ni workflows automatizados.
+El workspace contiene un agente principal y una biblioteca base con componentes reutilizables y pruebas. Se pueden delegar revisiones acotadas a subagentes durante la ejecución; aún no hay agentes especialistas configurados en el repositorio ni workflows automatizados.

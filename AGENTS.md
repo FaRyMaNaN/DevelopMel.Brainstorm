@@ -10,6 +10,7 @@
 - Antes de crear un agente, componente o workflow nuevo, comprueba si existe uno reutilizable y documenta por qué se crea algo nuevo si no existe.
 - Cada agente debe tener un objetivo concreto, entradas, salidas, límites, herramientas permitidas y un criterio de validación; no se deben crear agentes genéricos sin responsabilidad definida.
 - La solución usa el SDK `10.0.401` disponible localmente y proyectos `net10.0`; no cambies la versión objetivo sin comprobar primero el SDK instalado.
-- El proyecto .NET base se llama `DevelopMel.Tools` y está en `projects/DevelopMel.Tools`; sus comandos son `dotnet restore projects/DevelopMel.Tools/DevelopMel.Tools.slnx`, `dotnet build projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-restore` y `dotnet test projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-build`.
+- El proyecto .NET base se llama `DevelopMel.Tools` y está en `projects/DevelopMel.Tools`; sus comandos son `dotnet restore projects/DevelopMel.Tools/DevelopMel.Tools.slnx`, `dotnet build projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-restore` y `dotnet test projects/DevelopMel.Tools/DevelopMel.Tools.slnx --no-build --filter "<expresión de impacto>"`.
+- Ejecuta solo pruebas relacionadas con el comportamiento creado o modificado, incluidas las regresiones existentes que lo ejerciten. No ejecutes toda la batería sin autorización explícita; documenta qué quedó sin verificar.
 - La biblioteca reutilizable vive en `projects/DevelopMel.Tools/src/DevelopMel.Tools` y sus pruebas en `projects/DevelopMel.Tools/tests/DevelopMel.Tools.Tests`; los nuevos componentes deben incluir pruebas.
 - Las decisiones importantes deben quedar registradas en `docs/decisions/` para que el aprendizaje sea recuperable y no dependa del contexto de una conversación.
