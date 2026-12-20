@@ -14,6 +14,11 @@ Este flujo sirve para introducir capacidades del laboratorio y desarrollar sus p
 
 Para cambios solo de configuración o documentación, revisar el diff y validar su sintaxis o efecto relevante; no ejecutar por defecto los tests de la aplicación.
 
+## Ciclo de tareas en Trello
+
+- Al empezar a trabajar en una tarea tomada de `Por hacer`, mueve su tarjeta a `En curso`.
+- Cuando se completen y verifiquen sus criterios de aceptación, mueve la tarjeta a `Hecho`. Si queda bloqueada o pendiente de una decisión, no la marques como terminada.
+
 ## Especialistas de programación
 
 | Agente | Responsabilidad | Herramientas y límites |
