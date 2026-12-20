@@ -4,6 +4,9 @@
 - La raíz es un workspace de coordinación, no una aplicación; las aplicaciones y bibliotecas independientes deben vivir bajo `projects/`.
 - Para utilizar el agente principal del workspace, inicia OpenCode desde `Brainstorm` o pasa explícitamente esa ruta; los repositorios anidados pueden cargar una configuración independiente.
 - Antes de crear cualquier commit, pregunta y espera confirmación explícita del usuario; nunca hagas `git commit`, `git push` ni publiques cambios remotos sin esa autorización.
+- En tareas Git sencillas, agrupa la revisión de estado, cambios y destino; valida según el riesgo y evita subagentes, consultas externas y comprobaciones repetidas que no aporten valor.
+- Si se solicitan juntos commit y push, una sola confirmación explícita puede autorizar ambos indicando archivos, mensaje, remoto y rama; verifica que el índice solo contenga lo aprobado, no fuerces el push y comprueba el resultado.
+- Para cambios solo de configuración o documentación, no ejecutes por defecto los tests de la aplicación; revisa el diff y, si procede, la sintaxis o el efecto específico.
 - Antes de crear un proyecto nuevo, el agente principal debe preguntar por el stack, la versión objetivo, las alternativas de versión superior disponibles y los principios de código que se quieren aplicar.
 - Una versión superior no se adopta automáticamente: se informa de sus ventajas, riesgos y compatibilidad, y se espera la decisión del usuario.
 - La documentación en `docs/` es la fuente de verdad del propósito, el vocabulario y el flujo de trabajo; debe actualizarse cuando cambien las decisiones del proyecto.
