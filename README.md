@@ -36,7 +36,13 @@ La raíz no es una aplicación. Es el espacio de coordinación y contiene:
 - `docs/`: visión, workflows, criterios y decisiones.
 - `projects/`: aplicaciones o bibliotecas independientes, cada una con su propio contexto y repositorio cuando corresponda.
 
-El agente principal se define en `.opencode/agents/orchestrator.md` y usa `github-copilot/gpt-6.1-terra#max` cuando ese modelo está disponible.
+El agente principal se define en `.opencode/agents/orchestrator.md`. El modelo predeterminado del workspace es `github-copilot/gpt-6-luna#medium`; solo se propone un modelo más capaz para una planificación compleja y tras pedir aprobación. Como orquestador, delega en los siguientes subagentes de forma proporcional al riesgo y la complejidad de cada tarea, sin usarlos automáticamente en todas las tareas:
+
+- `planner`: diseña planes verificables sin modificar archivos.
+- `implementer`: implementa tareas y planes aprobados dentro del alcance autorizado, con las pruebas y la documentación que correspondan.
+- `reviewer`: revisa planes o cambios de forma independiente y comunica hallazgos verificables, sin modificarlos.
+
+El flujo de trabajo y la estrategia de uso de tokens se detallan en [`docs/workflow.md`](docs/workflow.md).
 
 El primer proyecto está en `projects/DevelopMel.Tools` y contiene:
 
