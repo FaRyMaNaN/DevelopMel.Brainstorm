@@ -7,7 +7,7 @@
 - Trabaja cada tarea en una rama de trabajo propia y crea sus commits y push únicamente en esa misma rama.
 - En tareas Git sencillas, agrupa la revisión de estado, cambios y destino; valida según el riesgo y evita subagentes, consultas externas y comprobaciones repetidas que no aporten valor.
 - Si se solicitan juntos commit y push, una sola confirmación explícita puede autorizar ambos indicando archivos, mensaje, remoto y rama; verifica que el índice solo contenga lo aprobado, no fuerces el push y comprueba el resultado.
-- Para tareas gestionadas en Trello, sigue el ciclo de estado documentado en [`docs/workflow.md`](docs/workflow.md): al empezar desde `Por hacer`, mueve la tarjeta a `En curso`; al completar y verificar los criterios de aceptación, muévela a `Hecho`.
+- Para historias gestionadas en Trello, sigue [`docs/workflow.md`](docs/workflow.md): una tarjeta por historia con un checklist de tareas; `Por hacer` → `Planificación` (espera aprobación) → `En curso` → `Testing` → `Hecho`. No cierres la historia hasta completar las tareas necesarias, verificar los criterios de aceptación y registrar la evidencia en la tarjeta.
 - Para cambios solo de configuración o documentación, no ejecutes por defecto los tests de la aplicación; revisa el diff y, si procede, la sintaxis o el efecto específico.
 - Antes de crear un proyecto nuevo, el agente principal debe preguntar por el stack, la versión objetivo, las alternativas de versión superior disponibles y los principios de código que se quieren aplicar.
 - Una versión superior no se adopta automáticamente: se informa de sus ventajas, riesgos y compatibilidad, y se espera la decisión del usuario.

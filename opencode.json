@@ -16,6 +16,25 @@
       "trello": {
         "type": "remote",
         "url": "https://mcp.trello.com/v1"
+      },
+      "azure-boards": {
+        "type": "local",
+        "command": [
+          "cmd.exe",
+          "/d",
+          "/c",
+          "npx",
+          "--offline",
+          "--no",
+          "--ignore-scripts",
+          "@azure-devops/mcp@2.11.1",
+          "farymanan",
+          "-d",
+          "core",
+          "work-items",
+          "--authentication",
+          "pat"
+        ]
       }
     }
   }

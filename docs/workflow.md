@@ -14,10 +14,29 @@ Este flujo sirve para introducir capacidades del laboratorio y desarrollar sus p
 
 Para cambios solo de configuración o documentación, revisar el diff y validar su sintaxis o efecto relevante; no ejecutar por defecto los tests de la aplicación.
 
-## Ciclo de tareas en Trello
+## Ciclo de historias en Trello
 
-- Al empezar a trabajar en una tarea tomada de `Por hacer`, mueve su tarjeta a `En curso`.
-- Cuando se completen y verifiquen sus criterios de aceptación, mueve la tarjeta a `Hecho`. Si queda bloqueada o pendiente de una decisión, no la marques como terminada.
+Trello es el tablero activo; el piloto de Azure Boards queda en pausa. En los tableros que adopten este flujo, una User Story es una tarjeta y sus tareas necesarias se registran en un checklist `Tareas` de esa misma tarjeta.
+
+| Lista | Regla de transición |
+|---|---|
+| `Por hacer` | Crea la historia con su objetivo, alcance y criterios de aceptación. |
+| `Planificación` | Mueve aquí la historia al empezar el plan. Define las tareas, su orden y cómo se verificará el resultado. Déjala aquí mientras espera la aprobación explícita del usuario; todavía no se implementa. |
+| `En curso` | Mueve la historia cuando se apruebe el plan. Ejecuta las tareas acordadas y marca cada una solo cuando su resultado esté comprobado. |
+| `Testing` | Mueve la historia al terminar la implementación. Revisa los cambios, ejecuta las comprobaciones pertinentes y contrasta el resultado con los criterios de aceptación. Si hacen falta correcciones del alcance aprobado, vuelve a `En curso`; si cambia el alcance, vuelve a `Planificación` para pedir aprobación. |
+| `Hecho` | Mueve la historia solo cuando el checklist de tareas necesarias esté completo, los criterios de aceptación estén verificados y quede un comentario con el resultado, la evidencia y los límites de la verificación. |
+
+Si hay un bloqueo, anótalo en la tarjeta y no la cierres. Completar el checklist no cambia el estado automáticamente.
+
+### Plantilla de tarjeta
+
+- **Título:** resultado que se quiere conseguir.
+- **Historia:** Como [usuario], quiero [resultado] para [beneficio].
+- **Alcance:** qué incluye y qué queda fuera.
+- **Criterios de aceptación:** condiciones observables que deben cumplirse.
+- **Plan:** enfoque y comprobaciones previstas; registra la aprobación antes de ejecutar.
+- **Checklist `Tareas`:** pasos concretos de implementación, revisión y pruebas aplicables.
+- **Comentario de cierre:** qué se verificó, con qué resultado y qué quedó sin verificar.
 
 ## Especialistas de programación
 
