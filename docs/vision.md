@@ -64,3 +64,5 @@ El primer hito previsto fue un flujo pequeño y comprensible que permitiera:
 4. documentar qué se ha aprendido.
 
 El workspace ya cuenta con una biblioteca con pruebas y con especialistas de planificación, implementación y revisión. Seguimos distinguiendo qué aporta cada agente y evitamos multiplicar delegaciones cuando el orquestador puede resolver y verificar una tarea directamente.
+
+Identity está validado como componente reutilizable de `DevelopMel.Tools`. Su API consumidora queda como entorno compartido para integrar y probar los futuros módulos. Cada módulo nuevo tendrá su propia tarea y criterios de aceptación.
