@@ -24,9 +24,20 @@ Trello es el tablero activo; el piloto de Azure Boards queda en pausa. En los ta
 | `Planificación` | Mueve aquí la historia al empezar el plan. Define las tareas, su orden y cómo se verificará el resultado. Déjala aquí mientras espera la aprobación explícita del usuario; todavía no se implementa. |
 | `En curso` | Mueve la historia cuando se apruebe el plan. Ejecuta las tareas acordadas y marca cada una solo cuando su resultado esté comprobado. |
 | `Testing` | Mueve la historia al terminar la implementación. Revisa los cambios, ejecuta las comprobaciones pertinentes y contrasta el resultado con los criterios de aceptación. Si hacen falta correcciones del alcance aprobado, vuelve a `En curso`; si cambia el alcance, vuelve a `Planificación` para pedir aprobación. |
-| `Hecho` | Mueve la historia solo cuando el checklist de tareas necesarias esté completo, los criterios de aceptación estén verificados y quede un comentario con el resultado, la evidencia y los límites de la verificación. |
+| `Pendiente de PR` | Mueve aquí la historia cuando la implementación, la revisión y las comprobaciones hayan terminado satisfactoriamente. Espera la autorización explícita del usuario para commit, push y creación de la PR, indicando archivos, mensaje, remoto, rama y destino de la PR. Aprobar el plan o este estado no autoriza la publicación. Permanece aquí durante la publicación autorizada y si esta falla; registra el bloqueo sin repetir ni forzar operaciones. Si hacen falta correcciones vuelve a `En curso`; si cambia el alcance, a `Planificación`. |
+| `Hecho` | Mueve la historia solo cuando el checklist de tareas necesarias esté completo, los criterios de aceptación estén verificados, la publicación autorizada haya terminado y quede un comentario con el enlace a la PR, el resultado, la evidencia y los límites de la verificación. No es necesario esperar al merge. Después pregunta por archivar la sesión según el procedimiento de cierre. |
 
 Si hay un bloqueo, anótalo en la tarjeta y no la cierres. Completar el checklist no cambia el estado automáticamente.
+
+### Cierre de la sesión de una tarea
+
+Cuando la tarea esté terminada y verificada y su PR esté creada, presenta el resumen de cierre con el enlace a la PR, la evidencia y los límites de la verificación. Después pregunta: **«¿Quieres archivar esta sesión?»**. Crear la PR no equivale por sí solo a terminar ni verificar la tarea; no hace falta esperar al merge para formular la pregunta si se cumplen las condiciones anteriores.
+
+Espera confirmación explícita antes de archivar y limita la acción a la sesión de esa tarea. Si el usuario no confirma, mantenla abierta. No archives otras sesiones, borres conversaciones ni alteres la tarjeta, rama o PR como efecto del archivado. Si no puedes archivar con las herramientas disponibles, indícalo y solicita que el usuario lo haga desde su cliente; no declares que se ha archivado sin comprobarlo.
+
+Esta pregunta no autoriza commits, push ni publicaciones: conservan sus confirmaciones independientes. Tampoco autoriza archivar en lote las sesiones antiguas.
+
+La decisión y su motivo están registrados en [la decisión 0010](decisions/0010-cierre-y-archivado-de-sesiones.md).
 
 ### Plantilla de tarjeta
 
@@ -36,7 +47,8 @@ Si hay un bloqueo, anótalo en la tarjeta y no la cierres. Completar el checklis
 - **Criterios de aceptación:** condiciones observables que deben cumplirse.
 - **Plan:** enfoque y comprobaciones previstas; registra la aprobación antes de ejecutar.
 - **Checklist `Tareas`:** pasos concretos de implementación, revisión y pruebas aplicables.
-- **Comentario de cierre:** qué se verificó, con qué resultado y qué quedó sin verificar.
+- **Publicación:** registrar la autorización explícita de commit, push y PR; mantener la tarjeta en `Pendiente de PR` mientras se espera o se completa.
+- **Comentario de cierre:** enlace a la PR, qué se verificó, con qué resultado y qué quedó sin verificar.
 
 ## Especialistas de programación
 
