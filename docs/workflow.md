@@ -12,6 +12,8 @@ Este flujo sirve para introducir capacidades del laboratorio y desarrollar sus p
 6. **Verificación:** revisar el impacto y ejecutar solo las pruebas relacionadas con el comportamiento creado o modificado. En `DevelopMel.Tools`, el orden es `dotnet restore` → `dotnet build DevelopMel.Tools.slnx --no-restore` → `dotnet test DevelopMel.Tools.slnx --no-build --filter "<expresión de impacto>"`. Explicar la selección y sus límites; pedir autorización antes de ejecutar toda la batería.
 7. **Aprendizaje:** documentar qué funcionó, qué falló y qué se puede reutilizar.
 
+Para una historia de Trello, el plan detallado y sus tareas viven en la tarjeta. En el chat se da solo un resumen breve y el enlace; se espera allí la aprobación explícita antes de pasar a ejecución.
+
 Para cambios solo de configuración o documentación, revisar el diff y validar su sintaxis o efecto relevante; no ejecutar por defecto los tests de la aplicación.
 
 ## Ciclo de historias en Trello
