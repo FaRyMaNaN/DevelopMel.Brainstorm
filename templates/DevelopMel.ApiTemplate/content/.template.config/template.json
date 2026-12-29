@@ -8,6 +8,46 @@
   "sourceName": "ApiTemplate",
   "preferNameDirectory": true,
   "symbols": {
+    "perfil": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "base",
+      "choices": [
+        {
+          "choice": "base",
+          "description": "API mínima sin persistencia."
+        },
+        {
+          "choice": "persistencia",
+          "description": "API preparada para integrar persistencia PostgreSQL con EF Core."
+        },
+        {
+          "choice": "identidad-local",
+          "description": "Identity con PostgreSQL y sesiones para un ámbito local."
+        },
+        {
+          "choice": "identidad-multitenant",
+          "description": "Identity compartido con ámbito y autoridad multitenant aportados por el host."
+        }
+      ],
+      "description": "Perfil de composición de la API."
+    },
+    "conPersistencia": {
+      "type": "computed",
+      "value": "perfil == 'persistencia' || perfil == 'identidad-local' || perfil == 'identidad-multitenant'"
+    },
+    "conIdentidad": {
+      "type": "computed",
+      "value": "perfil == 'identidad-local' || perfil == 'identidad-multitenant'"
+    },
+    "conIdentidadLocal": {
+      "type": "computed",
+      "value": "perfil == 'identidad-local'"
+    },
+    "conIdentidadMultitenant": {
+      "type": "computed",
+      "value": "perfil == 'identidad-multitenant'"
+    },
     "namespace": {
       "type": "parameter",
       "datatype": "string",
@@ -18,5 +58,19 @@
   },
   "primaryOutputs": [
     { "path": "ApiTemplate.csproj" }
+  ],
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "condition": "(!conIdentidad)",
+          "exclude": [ "IdentityMailDelivery.cs", "IdentityScope.cs", "IdentityBootstrap.cs" ]
+        },
+        {
+          "condition": "(!conIdentidadLocal)",
+          "exclude": [ "IdentityScope.cs", "IdentityBootstrap.cs" ]
+        }
+      ]
+    }
   ]
 }
