@@ -176,7 +176,19 @@ El proyecto solo pasa a implementación cuando estén confirmados:
 - flujo de agentes, si se va a usar delegación;
 - estructura del repositorio.
 
-Las respuestas se guardarán en una decisión de `docs/decisions/` y en la documentación del propio proyecto. Las tareas posteriores dentro de ese proyecto usarán el contexto aprobado y no volverán a abrir todo este cuestionario salvo que cambie una decisión fundamental.
+Las respuestas confirmadas y sus decisiones se conservarán en la documentación del proyecto. Al terminar el intake, el agente preparará **una ficha compacta por proyecto**, basada únicamente en las respuestas confirmadas y en las fuentes enlazadas. La ubicación propuesta es `docs/architecture.md` en el repositorio del proyecto; el usuario debe aprobar la ficha antes de tratarla como contexto vigente. La plantilla canónica está en [`project-architecture-template.md`](project-architecture-template.md); no es un segundo cuestionario.
+
+La ficha debe distinguir claramente:
+
+- **Aprobado:** decisión confirmada por el usuario, con enlace a su fuente de verdad.
+- **Pendiente:** pregunta o decisión aún no confirmada; no se presenta como arquitectura acordada.
+- **Restricción:** límite obligatorio de producto, operación, seguridad, licencia o presupuesto.
+
+Debe resumir propósito y usuarios, alcance y criterios, stack y versiones, arquitectura y módulos, dependencias, seguridad y datos, despliegue e infraestructura. No duplicará guías de componentes: enlazará a sus contratos y documentación. No almacenará secretos, credenciales ni valores sensibles; describirá únicamente el mecanismo o ubicación segura pertinente.
+
+En tareas posteriores, el agente leerá primero la ficha y después solo las fuentes enlazadas necesarias para la tarea. No repetirá el cuestionario ni reabrirá decisiones aprobadas salvo que la tarea introduzca una decisión nueva o cambie una decisión fundamental. Si ocurre, preguntará solo lo afectado, registrará la aprobación y actualizará la ficha y su fuente de verdad. Una ficha pendiente de aprobación no autoriza implementación.
+
+La ficha no sustituye el registro de decisiones durables: estas se registran en `docs/decisions/` del proyecto o en la ubicación de decisiones que ese proyecto haya aprobado.
 
 ## Regla de alcance de código
 
