@@ -1,3 +1,9 @@
 [submodule "projects/DevelopMel.Tools"]
 	path = projects/DevelopMel.Tools
 	url = https://github.com/FaRyMaNaN/DevelopMel.Tools.git
+[submodule "projects/DevelopMel.Restauracion.Api"]
+	path = projects/DevelopMel.Restauracion.Api
+	url = https://github.com/FaRyMaNaN/DevelopMel.Restauracion.Api.git
+[submodule "projects/DevelopMel.Restauracion.Web"]
+	path = projects/DevelopMel.Restauracion.Web
+	url = https://github.com/FaRyMaNaN/DevelopMel.Restauracion.Web.git
