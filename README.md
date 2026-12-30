@@ -33,16 +33,18 @@ Si se inicia desde un proyecto hijo con repositorio Git propio, OpenCode puede t
 La raíz no es una aplicación. Es el espacio de coordinación y contiene:
 
 - `.opencode/agents/`: agentes configurados para OpenCode.
+- `.opencode/skills/`: skills locales descubiertas automáticamente; catálogo, procedencia y límites en [`docs/skills.md`](docs/skills.md).
 - `docs/`: visión, workflows, criterios y decisiones.
 - `projects/`: aplicaciones o bibliotecas independientes, cada una con su propio contexto y repositorio cuando corresponda.
 
-El agente principal se define en `.opencode/agents/orchestrator.md`. El modelo predeterminado del workspace es `github-copilot/gpt-6-luna#medium`; solo se propone un modelo más capaz para una planificación compleja y tras pedir aprobación. Como orquestador, delega en los siguientes subagentes de forma proporcional al riesgo y la complejidad de cada tarea, sin usarlos automáticamente en todas las tareas:
+El agente principal `orchestrator` coordina aprendizaje, alcance y validación. Los cinco roles fijan explícitamente `github-copilot/gpt-6-luna#medium` como base rutinaria. El escalado requiere una necesidad de capacidad y bloqueo real, aprobación por responsabilidad y retorno a la base al terminar el encargo. Los cuatro especialistas se seleccionan según riesgo y complejidad, no automáticamente:
 
-- `planner`: diseña planes verificables sin modificar archivos.
-- `implementer`: implementa tareas y planes aprobados dentro del alcance autorizado, con las pruebas y la documentación que correspondan.
-- `reviewer`: revisa planes o cambios de forma independiente y comunica hallazgos verificables, sin modificarlos.
+- `planner`: diseña arquitectura, contratos y planes full-stack verificables, sin modificar archivos.
+- `implementer`: Backend Developer de .NET, APIs, EF Core, persistencia y Tools; conserva su ID y cubre mantenimiento acotado de configuración existente.
+- `frontend-developer`: especialista senior de React, TypeScript, UI/UX, dirección artística, accesibilidad e integración de APIs.
+- `reviewer`: revisión técnica, funcional, visual y de seguridad, independiente, sin edición ni shell; comunica hallazgos y evidencia pendiente.
 
-El flujo de trabajo y la estrategia de uso de tokens se detallan en [`docs/workflow.md`](docs/workflow.md).
+El flujo, los controles por riesgo y la estrategia de uso de modelos y skills se detallan en [`docs/workflow.md`](docs/workflow.md). Las tareas sencillas pueden resolverse directamente o con un solo especialista; los cambios críticos requieren plan aprobado y revisión independiente. Los cambios visuales relevantes exigen dirección acordada y evidencia visual cuando haya herramientas. Consulta la [decisión 0014](docs/decisions/0014-especializacion-full-stack-y-skills.md).
 
 El primer proyecto está en `projects/DevelopMel.Tools` y contiene:
 

@@ -10,7 +10,7 @@ El repositorio debe servir tanto para aprender el concepto como para convertirse
 
 - Comprender qué es un agente de desarrollo y qué lo diferencia de un prompt aislado.
 - Aprender a dividir un trabajo complejo en responsabilidades pequeñas y verificables.
-- Crear agentes especializados para planificación, arquitectura, implementación, pruebas, revisión y documentación.
+- Especializar responsabilidades full-stack de planificación y arquitectura, backend, frontend y revisión, coordinadas por el orquestador; las pruebas y la documentación forman parte de cada entrega, no requieren un agente adicional por defecto.
 - Definir cómo se comunican los agentes y qué información debe pasar de uno a otro.
 - Crear componentes, plantillas y patrones reutilizables.
 - Reducir trabajo duplicado y consumo de tokens reutilizando conocimiento ya validado.
@@ -63,6 +63,10 @@ El primer hito previsto fue un flujo pequeño y comprensible que permitiera:
 3. revisar el plan con criterios claros,
 4. documentar qué se ha aprendido.
 
-El workspace ya cuenta con una biblioteca con pruebas y con especialistas de planificación, implementación y revisión. Seguimos distinguiendo qué aporta cada agente y evitamos multiplicar delegaciones cuando el orquestador puede resolver y verificar una tarea directamente.
+El workspace evoluciona hacia cinco roles: `orchestrator`, `planner`, `implementer` (Backend Developer, conserva su ID), `frontend-developer` y `reviewer`. Combina ingeniería .NET con frontend senior React/TypeScript, dirección artística e identidad visual propia, responsive y accesibilidad; no trata la UI como decoración ni confunde permisos visuales con autorización en servidor.
+
+Las skills locales aportan conocimiento reutilizable bajo demanda, no sustituyen reglas comunes ni amplían permisos. Se reutilizan Tools, la plantilla de API y los componentes y estilos frontend existentes antes de crear nuevas bibliotecas. El catálogo está en [skills](skills.md) y la evolución en la [decisión 0014](decisions/0014-especializacion-full-stack-y-skills.md).
+
+La selección de agentes, modelos y comprobaciones es proporcional: tareas sencillas directas o con un especialista; cambios críticos con plan aprobado y revisión independiente; diseño visual relevante con dirección aprobada y evidencia cuando haya herramientas. Los contratos preceden al paralelismo full-stack y la entrega exige validación integrada. La política detallada vive en [workflow](workflow.md), sin multiplicar delegaciones ni rebajar controles.
 
 Identity está validado como componente reutilizable de `DevelopMel.Tools`. Su API consumidora queda como entorno compartido para integrar y probar los futuros módulos. Cada módulo nuevo tendrá su propia tarea y criterios de aceptación.
