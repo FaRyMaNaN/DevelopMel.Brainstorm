@@ -13,5 +13,8 @@ TestResults/
 coverage/
 *.coverage
 
+# Parches y manifiestos temporales de revisión; no forman parte de la entrega.
+/.opencode-review-temp/
+
 # Los proyectos tienen repositorios independientes; se añadirán como submódulos.
 /projects/*

@@ -63,4 +63,20 @@ El filtro es un ejemplo para un cambio aislado de la caché: incluye también la
 
 ## Estado actual
 
-El workspace contiene un agente principal y una biblioteca base con componentes reutilizables y pruebas. Se pueden delegar revisiones acotadas a subagentes durante la ejecución; aún no hay agentes especialistas configurados en el repositorio ni workflows automatizados.
+El workspace coordina los proyectos independientes mediante submódulos Git. Sus referencias fijan los commits de cada entrega; no se copia código de las aplicaciones a la raíz.
+
+### US-RST-02 — Versión local inicial
+
+- [API de restauración](projects/DevelopMel.Restauracion.Api/README.md): negocio, persistencia, contratos y soporte interno.
+- [Web de restauración](projects/DevelopMel.Restauracion.Web/README.md): cartas públicas, administración y BFF con sesiones separadas.
+- [DevelopMel.Tools](projects/DevelopMel.Tools/README.md): capacidades reutilizables de Identity; API consume la versión 1.2.1 desde el feed local, sin `ProjectReference` ni publicación del paquete.
+
+La arquitectura y las decisiones de cada proyecto son su fuente de verdad. PostgreSQL 19 es la versión de partida aprobada. Esta entrega no está preparada para producción.
+
+Por aprobación explícita del usuario, quedan diferidas la carga/reemplazo de imágenes, la revisión manual WCAG 2.2 AA y la validación del recorrido completo invitación → publicación bilingüe → descarga/consulta del QR. No se declaran implementadas las imágenes, conformidad WCAG ni superado ese recorrido por disponer de pruebas focalizadas. El feed remoto/CI y el hosting también quedan fuera del cierre local.
+
+La historia y su evidencia se registran en [US-RST-02](https://trello.com/c/mxRbocTF). [US-RST-03](https://trello.com/c/kWem1XtQ) y [US-ID-07](https://trello.com/c/Gn9igKdR) permanecen en espera hasta que el usuario decida retomarlas.
+
+Las PR relacionadas hacia `develop` son [Tools #25](https://github.com/FaRyMaNaN/DevelopMel.Tools/pull/25), [API #3](https://github.com/FaRyMaNaN/DevelopMel.Restauracion.Api/pull/3) y [Web #3](https://github.com/FaRyMaNaN/DevelopMel.Restauracion.Web/pull/3). Los punteros de submódulo fijan los commits publicados en esas ramas, sin esperar al merge ni ejecutarlo automáticamente.
+
+Para recuperar las referencias exactas de la entrega tras clonar este workspace, ejecuta `git submodule update --init --recursive`. Cada proyecto conserva sus propias instrucciones de instalación y configuración; los secretos locales y los parches temporales de revisión no se versionan.
