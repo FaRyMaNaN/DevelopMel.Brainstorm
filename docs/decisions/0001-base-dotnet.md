@@ -11,7 +11,7 @@ El repositorio debe convertirse en una biblioteca de aprendizaje y reutilizació
 ## Decisión
 
 - Usar una solución .NET llamada `DevelopMel.Tools.slnx`.
-- Usar el SDK instalado `10.0.401` y proyectos `net10.0`.
+- Usar el SDK instalado `10.0.401` y proyectos `net10.0`. La selección con roll-forward quedó precisada por [la decisión 0015](0015-sdk-dotnet-10.0.405.md); se conserva aquí el registro histórico inicial.
 - Mantener la biblioteca en `src/DevelopMel.Tools`, bajo el namespace `DevelopMel.Tools`.
 - Mantener sus pruebas en `tests/DevelopMel.Tools.Tests`.
 - Incluir pruebas para cada componente reutilizable.

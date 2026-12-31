@@ -20,7 +20,7 @@ El workspace ya dispone de orquestación, planificación, implementación y revi
 
 ## Modelos y permisos
 
-La base rutinaria sigue siendo `github-copilot/gpt-6-luna#medium`, fijada explícitamente para los cinco roles en `opencode.json`, sin herencia accidental. Evoluciona la [decisión 0005](0005-modelo-predeterminado-y-escalado.md), cuyo contexto histórico permanece. Se propone escalado por capacidad y bloqueo real en arquitectura, seguridad o diseño relevante, con aprobación por responsabilidad y retorno a la base tras el encargo. El análisis de imágenes requiere visión comprobada.
+La base rutinaria se actualiza a `openai/gpt-6-luna#medium` por la [decisión 0016](0016-proveedor-openai-para-modelos-del-workspace.md) y permanece fijada explícitamente para los cinco roles en `opencode.json`, sin herencia accidental. Evoluciona la [decisión 0005](0005-modelo-predeterminado-y-escalado.md), cuyo contexto histórico permanece. Se propone escalado por capacidad y bloqueo real en arquitectura, seguridad o diseño relevante, con aprobación por responsabilidad y retorno a la base tras el encargo. El análisis de imágenes requiere visión comprobada.
 
 Los escritores declaran explícitamente permisos simétricos de lectura, edición y shell con confirmación, protección de secretos y Git y prohibición de publicación; no se inventa herencia entre agentes. Se mantiene denegación por defecto de especialistas. Las skills se permiten por ID: planner dispone de `frontend-design` y `developmel-design-system`; frontend de las cinco; reviewer de las cinco con `frontend-design` solo para dirección artística pertinente; backend no necesita skills frontend por defecto. El principal mantiene su disponibilidad general.
 

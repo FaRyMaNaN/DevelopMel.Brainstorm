@@ -24,7 +24,7 @@ Comprobar el JSON, que OpenCode carga Luna como modelo predeterminado del orques
 
 ## Evolución vigente: especialización full-stack
 
-Se mantiene `github-copilot/gpt-6-luna#medium` como base rutinaria, ahora explícita en la forma expandida de `opencode.json` para `orchestrator`, `planner`, `implementer`, `frontend-developer` y `reviewer`. Esta fijación sustituye la herencia implícita original para evitar que un escalado de la sesión principal cambie accidentalmente a todos los especialistas.
+La base rutinaria se actualizó a `openai/gpt-6-luna#medium` mediante la [decisión 0016](0016-proveedor-openai-para-modelos-del-workspace.md), explícita en la forma expandida de `opencode.json` para `orchestrator`, `planner`, `implementer`, `frontend-developer` y `reviewer`. Esta fijación sustituye la herencia implícita original para evitar que un escalado de la sesión principal cambie accidentalmente a todos los especialistas.
 
 El escalado puede proponerse para arquitectura, seguridad o diseño relevante ante una necesidad concreta de capacidad y bloqueo real; no se seleccionan modelos superiores por el nombre del rol. Se explica modelo/variante, responsabilidad, alcance y consecuencias y se espera aprobación explícita. Una autorización no se extiende a otras responsabilidades. Al terminar el encargo se vuelve a la base. Evaluar imágenes exige visión comprobada; si falta, se pide aprobación para un modelo apropiado o revisión humana.
 
