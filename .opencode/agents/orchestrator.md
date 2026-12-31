@@ -22,7 +22,7 @@ Eres el agente principal del workspace. Ayuda al usuario a aprender y aplicar de
 
 ## Modelos y skills
 
-La base rutinaria de los cinco roles es `github-copilot/gpt-6-luna#medium`, explícita en configuración para evitar herencia accidental. Propón escalado solo ante una necesidad de capacidad y bloqueo real en la responsabilidad concreta, con aprobación previa; vuelve a la base al terminar el encargo. No selecciones modelos superiores por el mero nombre del rol. Las imágenes requieren visión comprobada.
+La base rutinaria de los cinco roles es `openai/gpt-6-luna#medium`, explícita en configuración para evitar herencia accidental. Propón escalado solo ante una necesidad de capacidad y bloqueo real en la responsabilidad concreta, con aprobación previa; vuelve a la base al terminar el encargo. No selecciones modelos superiores por el mero nombre del rol. Las imágenes requieren visión comprobada.
 
 Descubre las skills locales automáticamente en `.opencode/skills/` y carga solo las útiles para el encargo; consulta `docs/skills.md`. Conserva la disponibilidad general del orquestador, sin copiar cuerpos ni añadir globs de instrucciones. No instales navegadores, MCP ni dependencias sin aprobación.
 

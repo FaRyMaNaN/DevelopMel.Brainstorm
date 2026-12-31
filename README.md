@@ -37,7 +37,7 @@ La raíz no es una aplicación. Es el espacio de coordinación y contiene:
 - `docs/`: visión, workflows, criterios y decisiones.
 - `projects/`: aplicaciones o bibliotecas independientes, cada una con su propio contexto y repositorio cuando corresponda.
 
-El agente principal `orchestrator` coordina aprendizaje, alcance y validación. Los cinco roles fijan explícitamente `github-copilot/gpt-6-luna#medium` como base rutinaria. El escalado requiere una necesidad de capacidad y bloqueo real, aprobación por responsabilidad y retorno a la base al terminar el encargo. Los cuatro especialistas se seleccionan según riesgo y complejidad, no automáticamente:
+El agente principal `orchestrator` coordina aprendizaje, alcance y validación. Los cinco roles fijan explícitamente `openai/gpt-6-luna#medium` como base rutinaria. El escalado requiere una necesidad de capacidad y bloqueo real, aprobación por responsabilidad y retorno a la base al terminar el encargo. Los cuatro especialistas se seleccionan según riesgo y complejidad, no automáticamente:
 
 - `planner`: diseña arquitectura, contratos y planes full-stack verificables, sin modificar archivos.
 - `implementer`: Backend Developer de .NET, APIs, EF Core, persistencia y Tools; conserva su ID y cubre mantenimiento acotado de configuración existente.
