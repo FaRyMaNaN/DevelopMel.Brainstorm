@@ -9,6 +9,34 @@
         "model": "gpt-6-luna",
         "variant": "medium"
       }
+    },
+    "planner": {
+      "model": {
+        "providerID": "github-copilot",
+        "model": "gpt-6-luna",
+        "variant": "medium"
+      }
+    },
+    "implementer": {
+      "model": {
+        "providerID": "github-copilot",
+        "model": "gpt-6-luna",
+        "variant": "medium"
+      }
+    },
+    "frontend-developer": {
+      "model": {
+        "providerID": "github-copilot",
+        "model": "gpt-6-luna",
+        "variant": "medium"
+      }
+    },
+    "reviewer": {
+      "model": {
+        "providerID": "github-copilot",
+        "model": "gpt-6-luna",
+        "variant": "medium"
+      }
     }
   },
   "mcp": {
